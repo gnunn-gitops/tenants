@@ -1,6 +1,24 @@
 cluster: workload-prod-local
 extraObjects:
   - apiVersion: rbac.authorization.k8s.io/v1
+    kind: ClusterRoleBinding
+    metadata:
+      name: analysis-monitoring-view-petclinic
+    roleRef:
+      apiGroup: rbac.authorization.k8s.io
+      kind: ClusterRole
+      name: cluster-monitoring-view
+    subjects:
+      - kind: ServiceAccount
+        name: default
+        namespace: petclinic-dev
+      - kind: ServiceAccount
+        name: default
+        namespace: petclinic-stage
+      - kind: ServiceAccount
+        name: default
+        namespace: petclinic-prod
+  - apiVersion: rbac.authorization.k8s.io/v1
     kind: RoleBinding
     metadata:
       name: pipeline-user-namespaces
@@ -13,3 +31,4 @@ extraObjects:
       - kind: ServiceAccount
         name: pipeline-user-namespace
         namespace: petclinic-ci
+    
