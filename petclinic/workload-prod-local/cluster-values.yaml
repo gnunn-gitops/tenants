@@ -31,4 +31,34 @@ extraObjects:
       - kind: ServiceAccount
         name: pipeline-user-namespace
         namespace: petclinic-ci
+  - apiVersion: external-secrets.io/v1
+    kind: ExternalSecret
+    metadata:
+      labels:
+        argocd.argoproj.io/secret-type: repository-write
+      name: github-push-secret
+      namespace: argocd
+    spec:
+      refreshInterval: 1h
+      secretStoreRef:
+        name: cluster
+        kind: ClusterSecretStore
+      target:
+        name: github-push-secret
+        creationPolicy: Owner
+        template:
+          engineVersion: v2
+          metadata:
+            labels:
+              argocd.argoproj.io/secret-type: repository-write
+          data:
+            url: https://github.com/gnunn-gitops/petclinic
+            type: git
+            githubAppID: "5926023"
+            githubAppInstallationID: "185881508"
+      data:
+        - secretKey: githubAppPrivateKey
+          remoteRef:
+            key: SOURCE_HYDRATOR_GITHUB_KEY
+
     
