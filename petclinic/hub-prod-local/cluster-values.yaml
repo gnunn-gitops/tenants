@@ -25,7 +25,9 @@ extraObjects:
             type: git
             githubAppID: "5926023"
             githubAppInstallationID: "185881508"
-            githubAppPrivateKey: "{{ .githubAppPrivateKey }}"
+            # Backticks stop Helm's `tpl` in the tenant chart's extraObjects.yaml
+            # from consuming this; it must reach ESO verbatim.
+            githubAppPrivateKey: "{{ `{{ .githubAppPrivateKey }}` }}"
       data:
         - secretKey: githubAppPrivateKey
           remoteRef:
