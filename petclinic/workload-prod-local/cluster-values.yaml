@@ -36,7 +36,7 @@ extraObjects:
     metadata:
       labels:
         argocd.argoproj.io/secret-type: repository-write
-      name: github-push-secret
+      name: github-push-secret-petclinic
       namespace: argocd
     spec:
       refreshInterval: 1h
@@ -44,7 +44,7 @@ extraObjects:
         name: cluster
         kind: ClusterSecretStore
       target:
-        name: github-push-secret
+        name: github-push-secret-petclinic
         creationPolicy: Owner
         template:
           engineVersion: v2
