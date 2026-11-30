@@ -44,7 +44,6 @@ extraObjects:
         name: cluster
         kind: ClusterSecretStore
       target:
-        type: Opaque
         name: github-push-secret
         creationPolicy: Owner
         template:
